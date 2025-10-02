@@ -123,6 +123,13 @@ x509-mode works with, for example, OpenSSL that comes with Git for Windows.
 
 ## Configuration
 
+In your .emacs you can enter x509-mode for files with pem, crt and key extensions and bind
+**C-c C-c** to the x509-dwim command like so:
+
+    (add-to-list 'auto-mode-alist '("\\.\\(pem\\|crt\\|key\\)$" . x509-mode))
+    (add-hook 'x509-mode-hook
+        (lambda () (local-set-key (kbd "C-c C-c") 'x509-dwim)))
+
 Default parameters to openssl commands and some other variables can be
 customized.
 
